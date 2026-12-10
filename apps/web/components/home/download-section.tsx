@@ -15,7 +15,7 @@ interface Platform {
   href?: string;
 }
 
-export const VERSION = "0.1.9";
+export const VERSION = "0.1.10";
 const RELEASE_TAG = `v${VERSION}`;
 
 const PLATFORMS: Platform[] = [
