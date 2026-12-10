@@ -19,6 +19,10 @@ export interface ProbeOptions extends DownloadExtras {
 const DEFAULT_TIMEOUT = 30_000;
 const DEFAULT_RETRIES = 2;
 
+// Leave YouTube client selection to yt-dlp. Hard-coding web_safari/web_embedded
+// can expose metadata during a probe while returning no media formats for the
+// subsequent download (notably for audio-only requests).
+
 const LOSSLESS_AUDIO_FORMATS = new Set(["flac", "wav"]);
 
 const THUMBNAIL_SUPPORTED_FORMATS = new Set([
@@ -121,8 +125,6 @@ function probeInternal(
       "--no-warnings",
       "--js-runtimes",
       `node:${process.execPath}`,
-      "--extractor-args",
-      "youtube:player_client=web_safari,web_embedded,-tv_downgraded"
     ];
 
     if (extras?.cookiesFile) args.push("--cookies", extras.cookiesFile);
@@ -249,8 +251,6 @@ export async function probePlaylistPage(
       "--flat-playlist",
       "--js-runtimes",
       `node:${process.execPath}`,
-      "--extractor-args",
-      "youtube:player_client=web_safari,web_embedded,-tv_downgraded",
       "--quiet",
       "--no-warnings",
       "--playlist-items",
@@ -792,8 +792,6 @@ export function download(
     "--no-warnings",
     "--js-runtimes",
     `node:${process.execPath}`,
-    "--extractor-args",
-    "youtube:player_client=web_safari,web_embedded,-tv_downgraded",
     "--progress-template",
     "download:%(progress)j"
   ];
